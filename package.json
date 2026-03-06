@@ -1,0 +1,33 @@
+{
+  "name": "mini-opencode",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "bun cli.tsx",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.44",
+    "@ai-sdk/google": "^3.0.29",
+    "@ai-sdk/mcp": "^1.0.21",
+    "@ai-sdk/openai-compatible": "^2.0.30",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "ai": "^6.0.86",
+    "fullscreen-ink": "^0.1.0",
+    "ink": "^6.7.0",
+    "react": "^19.2.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.14",
+    "oxfmt": "latest",
+    "oxlint": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
