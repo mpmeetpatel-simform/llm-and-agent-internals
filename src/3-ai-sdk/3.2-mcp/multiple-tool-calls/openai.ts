@@ -26,6 +26,7 @@ const provider = createOpenAICompatible({
   apiKey: Bun.env.OPENAI_API_KEY,
   baseURL: Bun.env.OPENAI_API_URL!,
 });
+const MODEL = Bun.env.OPENAI_MODEL ?? "qwen3.6-35b-a3b";
 
 async function run(): Promise<void> {
   log.header("AI SDK MCP MULTI-TOOL TUTORIAL (OpenAI-compatible)");
@@ -44,7 +45,7 @@ async function run(): Promise<void> {
     const tools = await mcpClient.tools();
 
     const result = await generateText({
-      model: provider.chatModel("openai/gpt-oss-20b"),
+      model: provider.chatModel(MODEL),
       prompt: "What is the current weather?",
       tools,
       stopWhen: stepCountIs(6),

@@ -12,6 +12,7 @@ import { log } from "../../shared/log.ts";
 
 const API_URL = Bun.env.OPENAI_API_URL
 const API_KEY = Bun.env.OPENAI_API_KEY;
+const MODEL = Bun.env.OPENAI_MODEL ?? "qwen3.6-35b-a3b";
 
 // ── Types ────────────────────────────────────────────────────────
 
@@ -113,7 +114,7 @@ async function run(): Promise<void> {
     callCount++;
 
     const response = await callLLM({
-      model: "openai/gpt-oss-20b",
+      model: MODEL,
       messages,
       tools: TOOLS,
       tool_choice: "auto",

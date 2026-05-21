@@ -24,7 +24,7 @@ const provider = createOpenAICompatible({
 
 // ── Config ──────────────────────────────────────────────────────
 
-const MODEL = "openai/gpt-oss-20b";
+const MODEL = Bun.env.OPENAI_MODEL ?? "qwen3.6-35b-a3b";
 const MAX_CONTEXT = 131_072; // 128k tokens
 const MAX_TURNS = 100;
 

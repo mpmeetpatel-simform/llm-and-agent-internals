@@ -23,6 +23,7 @@ const provider = createOpenAICompatible({
   apiKey: Bun.env.OPENAI_API_KEY,
   baseURL: Bun.env.OPENAI_API_URL!,
 });
+const MODEL = Bun.env.OPENAI_MODEL ?? "qwen3.6-35b-a3b";
 
 async function run(): Promise<void> {
   log.header("AI SDK TOOL CALLING TUTORIAL (OpenAI-compatible)");
@@ -36,7 +37,7 @@ async function run(): Promise<void> {
 
   // Step 2 — Call generateText (AI SDK runs the full loop internally)
   const result = await generateText({
-    model: provider.chatModel("openai/gpt-oss-20b"),
+    model: provider.chatModel(MODEL),
     prompt: "What is the weather in Mumbai?",
     tools: { getWeather: weatherTool },
     stopWhen: stepCountIs(5),

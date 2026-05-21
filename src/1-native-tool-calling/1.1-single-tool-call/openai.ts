@@ -13,6 +13,7 @@ import { log } from "../../shared/log.ts";
 
 const API_URL = Bun.env.OPENAI_API_URL
 const API_KEY = Bun.env.OPENAI_API_KEY;
+const MODEL = Bun.env.OPENAI_MODEL ?? "qwen3.6-35b-a3b";
 
 // ── Types ────────────────────────────────────────────────────────
 
@@ -91,7 +92,7 @@ async function run(): Promise<void> {
 
   // Step 2 — First API call (with tools)
   const response1 = await callLLM({
-    model: "openai/gpt-oss-20b",
+    model: MODEL,
     messages,
     tools: TOOLS,
     tool_choice: "auto",
@@ -132,7 +133,7 @@ async function run(): Promise<void> {
 
   // Step 6 — Second API call (final answer)
   const response2 = await callLLM({
-    model: "openai/gpt-oss-20b",
+    model: MODEL,
     messages,
     stream: false,
     max_tokens: 256,
